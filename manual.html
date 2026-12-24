@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10213b">
   <title>操作手册 · 中化能源审计管理平台</title>
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=backup">
 </head>
 <body>
   <a class="skip" href="#main">跳转到操作手册</a>
@@ -37,6 +37,7 @@
         <a href="#guide-project">新建或编辑项目</a>
         <a href="#guide-progress">查看项目进度</a>
         <a href="#guide-submit">标记完成上报</a>
+        <a href="#guide-backup">数据备份与恢复</a>
         <a href="#guide-faq">常见问题</a>
       </nav>
 
@@ -92,9 +93,19 @@
         <a class="manual-link" href="./#projects">前往项目清单</a>
       </article>
 
+      <article id="guide-backup" class="panel manual-section" aria-labelledby="guide-backup-title">
+        <h2 id="guide-backup-title">数据备份与恢复</h2>
+        <ol>
+          <li>在原设备上打开「数据备份」，点击「导出备份」，保存下载的 JSON 文件。</li>
+          <li>在另一台设备的浏览器中打开平台，点击「导入恢复」，选择该文件并核对项目和小组数量。</li>
+          <li>选「合并到现有数据」可保留本机记录。系统按项目编号跳过已存在的项目，同名小组会合并。选「替换现有数据」可按备份完整恢复，替换前请先导出当前记录。</li>
+        </ol>
+        <a class="manual-link" href="./#backup">前往数据备份</a>
+      </article>
+
       <section id="guide-faq" class="panel manual-section" aria-labelledby="guide-faq-title">
         <h2 id="guide-faq-title">常见问题</h2>
-        <details><summary>换浏览器或设备后，为什么看不到原来的项目？</summary><p>小组和项目保存在录入时使用的浏览器中。更换设备、浏览器或网站地址时，数据不会自动同步。清除该网站的浏览数据也会清除本地记录。</p></details>
+        <details><summary>换浏览器或设备后，为什么看不到原来的项目？</summary><p>小组和项目保存在录入时使用的浏览器中。更换设备、浏览器或网站地址时，数据不会自动同步。清除该网站的浏览数据也会清除本地记录。已有备份文件时，可以通过「导入恢复」找回。</p></details>
         <details><summary>项目清单里有示例，如何删除？</summary><p>点击示例项目所在行的「编辑」，再点击「删除项目」并确认。删除的项目无法通过平台恢复。</p></details>
         <details><summary>为什么在总览或清单中找不到某个项目？</summary><p>先把页面顶部的小组恢复为「全部小组」。如果仍未在清单中看到项目，请清空搜索框，并把状态筛选恢复为「全部状态」。</p></details>
       </section>

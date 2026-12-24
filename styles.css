@@ -245,3 +245,13 @@ dialog::backdrop { background: #10213b80; }
   .sidebar { flex-wrap: wrap; }
   .nav-group { padding: 0 8px 5px; }
 }
+
+.backup-fields { display: grid; gap: 12px; }
+.backup-fields .field-hint { margin: 0; }
+.backup-fields input[type="file"] { padding-block: 6px; }
+.backup-fields .check-field { align-items: flex-start; line-height: 1.5; }
+.backup-fields .check-field input { margin-top: 2px; }
+.button:disabled { cursor: default; opacity: .6; }
+@media (max-width: 760px) {
+  #backup .panel-head { flex-wrap: wrap; }
+}

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10213b">
   <title>中化能源审计管理平台 · 审计项目管理</title>
-  <link rel="stylesheet" href="./styles.css?v=3">
-  <script src="./app.js?v=2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=backup">
+  <script src="./app.js?v=backup" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳转到主内容</a>
@@ -20,6 +20,7 @@
           <a href="#timeline" class="sub-active">项目进度总览</a>
           <a href="#projects">项目清单</a>
           <a href="#settings">配置</a>
+          <a href="#backup">数据备份</a>
         </div>
         <a href="./manual.html" class="nav-manual">操作手册</a>
       </nav>
@@ -81,6 +82,18 @@
           <table><thead><tr><th>小组名称</th><th>项目数</th><th>操作</th></tr></thead><tbody id="group-rows"></tbody></table>
         </div>
       </section>
+      <section class="panel" id="backup" aria-labelledby="backup-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="backup-title"><span data-icon="save"></span>数据备份</h2>
+            <p>将当前浏览器中的项目和小组导出为 JSON 文件，或在另一台设备上导入。</p>
+          </div>
+          <div class="page-actions">
+            <button class="button secondary" type="button" id="export-backup">导出备份</button>
+            <button class="button primary" type="button" id="open-backup-import">导入恢复</button>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -121,6 +134,31 @@
   <dialog id="delete-group-dialog" aria-labelledby="delete-group-title">
     <div class="dialog-head"><div><h2 id="delete-group-title">删除审计小组</h2><p id="delete-group-description"></p><p id="delete-group-error" class="form-error" role="alert" hidden></p></div></div>
     <div class="dialog-actions"><div><button type="button" class="button secondary" id="cancel-delete-group">取消</button><button type="button" class="button danger-solid" id="confirm-delete-group">删除小组</button></div></div>
+  </dialog>
+  <dialog id="backup-dialog" aria-labelledby="backup-dialog-title">
+    <form id="backup-form">
+      <div class="dialog-head">
+        <div><h2 id="backup-dialog-title">导入恢复</h2><p>选择从审计项目管理导出的 JSON 文件。</p></div>
+        <button type="button" class="icon-button" id="close-backup" aria-label="关闭"><span data-icon="x"></span></button>
+      </div>
+      <div class="dialog-content backup-fields">
+        <label class="field">备份文件<input type="file" id="backup-file" accept=".json,application/json" required></label>
+        <p id="backup-summary" class="field-hint" aria-live="polite" hidden></p>
+        <label class="field">导入方式
+          <select id="backup-mode">
+            <option value="merge">合并到现有数据</option>
+            <option value="replace">替换现有数据</option>
+          </select>
+        </label>
+        <p id="backup-mode-hint" class="field-hint"></p>
+        <label class="check-field" id="backup-confirm-label" hidden><input type="checkbox" id="backup-confirm">我确认用备份替换当前浏览器中的全部项目和小组</label>
+        <p id="backup-error" class="form-error" role="alert" hidden></p>
+      </div>
+      <div class="dialog-actions"><div>
+        <button type="button" class="button secondary" id="cancel-backup">取消</button>
+        <button type="submit" class="button primary" id="apply-backup" disabled>确认导入</button>
+      </div></div>
+    </form>
   </dialog>
   <div class="toast" id="toast" role="status" hidden></div>
 </body>

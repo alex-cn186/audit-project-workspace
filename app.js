@@ -5,6 +5,9 @@ const dayMs = 86_400_000;
 const legacyStorageKey = "audit-workspace.projects.v1";
 const storageKey = "audit-workspace.state.v2";
 const unassigned = "unassigned";
+const backupFormat = "audit-workspace-backup";
+const backupVersion = 1;
+const maxBackupBytes = 8 * 1024 * 1024;
 const icons = {
   shield: '<path d="M12 22s7-3 7-9V5l-7-3-7 3v8c0 6 7 9 7 9Z"/><path d="m9 12 2 2 4-4"/>',
   folder: '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/>',
@@ -20,6 +23,7 @@ const icons = {
   list: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h.01M11 8h5M8 12h.01M11 12h5M8 16h.01M11 16h5"/>',
   search: '<circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/>',
   settings: '<path d="M4 7h16M4 17h16"/><circle cx="8" cy="7" r="2" fill="white"/><circle cx="15" cy="17" r="2" fill="white"/>',
+  save: '<path d="M5 3h12l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M8 3v6h8V3M7 21v-8h10v8"/>',
   x: '<path d="m6 6 12 12M18 6 6 18"/>'
 };
 const $ = (id) => document.getElementById(id);
@@ -28,12 +32,14 @@ const deleteDialog = $("delete-dialog");
 const form = $("project-form");
 const groupDialog = $("group-dialog");
 const groupDeleteDialog = $("delete-group-dialog");
+const backupDialog = $("backup-dialog");
 const dateInputs = [];
 let today = localDay();
 let editingId = null;
 let editingGroupId = null;
 let deletingGroupId = null;
 let toastTimer;
+let pendingBackup = null;
 
 function element(tag, className, label) {
   const node = document.createElement(tag);
@@ -126,6 +132,154 @@ function writeState(update) {
 }
 
 class WorkspaceConflict extends Error {}
+
+function exportBackup() {
+  try {
+    const previous = readState();
+    const documentBackup = {
+      format: backupFormat,
+      version: backupVersion,
+      exportedAt: new Date().toISOString(),
+      ...previous
+    };
+    const blob = new Blob([JSON.stringify(documentBackup, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = element("a");
+    link.href = url;
+    link.download = "audit-workspace-backup-" + dayString(localDay()) + ".json";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    notify("备份文件已生成。");
+  } catch {
+    notify("无法读取当前浏览器的数据，未导出备份。");
+  }
+}
+
+function backupNameRecord(record, maxLength) {
+  return record && typeof record.id === "string" && record.id.length > 0 &&
+    typeof record.name === "string" && record.name.trim().length > 0 && record.name.length <= maxLength;
+}
+
+function parseBackup(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new WorkspaceConflict("无法读取该 JSON 文件，请选择平台导出的备份。");
+  }
+  if (data?.format !== backupFormat || data.version !== backupVersion) {
+    throw new WorkspaceConflict("备份格式或版本不受支持。请选择从本平台导出的 JSON 文件。");
+  }
+  if (!Array.isArray(data.groups) || !Array.isArray(data.projects)) {
+    throw new WorkspaceConflict("备份缺少项目或小组数据。");
+  }
+
+  const groupIds = new Set();
+  const groupNames = new Set();
+  const groups = data.groups.map((item) => {
+    if (!backupNameRecord(item, 40) || ["all", unassigned].includes(item.id) ||
+        groupIds.has(item.id) || groupNames.has(item.name.trim().toLowerCase())) {
+      throw new WorkspaceConflict("备份中存在无效或重复的小组。");
+    }
+    groupIds.add(item.id);
+    groupNames.add(item.name.trim().toLowerCase());
+    return { id: item.id, name: item.name.trim() };
+  });
+  const projectIds = new Set();
+  const projects = data.projects.map((item) => {
+    if (!backupNameRecord(item, 80) || projectIds.has(item.id) ||
+        !Array.isArray(item.dates) || item.dates.length !== stages.length ||
+        !item.dates.every((date) => typeof date === "string") || !validDates(item.dates) ||
+        typeof (item.submitted ?? false) !== "boolean" || typeof (item.example ?? false) !== "boolean") {
+      throw new WorkspaceConflict("备份中存在无效或重复的项目，请检查项目名称和节点日期。");
+    }
+    projectIds.add(item.id);
+    return {
+      id: item.id, name: item.name.trim(), dates: item.dates,
+      groupId: groupIds.has(item.groupId) ? item.groupId : null,
+      submitted: item.submitted ?? false, example: item.example ?? false
+    };
+  });
+  return { groups, projects };
+}
+
+function mergeBackup(current, incoming) {
+  const groups = [...current.groups];
+  const groupById = new Map(groups.map((group) => [group.id, group]));
+  const groupByName = new Map(groups.map((group) => [group.name.trim().toLowerCase(), group]));
+  const incomingGroupMap = new Map();
+  for (const group of incoming.groups) {
+    const name = group.name.trim().toLowerCase();
+    const existing = groupById.get(group.id) ?? groupByName.get(name);
+    if (!existing) {
+      groups.push(group);
+      groupById.set(group.id, group);
+      groupByName.set(name, group);
+    }
+    incomingGroupMap.set(group.id, existing?.id ?? group.id);
+  }
+  const currentProjectIds = new Set(current.projects.map((project) => project.id));
+  const additions = incoming.projects.filter((project) => !currentProjectIds.has(project.id));
+  const projects = [...current.projects, ...additions.map((project) => ({
+    ...project, groupId: incomingGroupMap.get(project.groupId) ?? null
+  }))];
+  return { groups, projects };
+}
+
+function showBackupError(message) {
+  $("backup-error").textContent = message;
+  $("backup-error").hidden = false;
+}
+
+function refreshBackupDialog() {
+  const replacing = $("backup-mode").value === "replace";
+  $("backup-mode-hint").textContent = replacing
+    ? "替换会用备份中的记录取代当前数据，建议先导出当前备份。"
+    : "合并保留现有项目，跳过同编号项目，并归入已有的同名小组。";
+  $("backup-confirm-label").hidden = !replacing;
+  $("backup-confirm").required = replacing;
+  $("apply-backup").disabled = pendingBackup === null || (replacing && !$("backup-confirm").checked);
+}
+
+function openBackupImport() {
+  $("backup-form").reset();
+  pendingBackup = null;
+  $("backup-summary").hidden = true;
+  $("backup-error").hidden = true;
+  refreshBackupDialog();
+  backupDialog.showModal();
+  $("backup-file").focus();
+}
+
+async function readBackupFile() {
+  const input = $("backup-file");
+  const file = input.files[0];
+  pendingBackup = null;
+  $("backup-summary").hidden = true;
+  $("backup-error").hidden = true;
+  $("backup-confirm").checked = false;
+  refreshBackupDialog();
+  if (!file) return;
+  if (file.size > maxBackupBytes) {
+    showBackupError("备份文件超过 8 MB，无法导入。");
+    return;
+  }
+
+  try {
+    const contents = await file.text();
+    if (!backupDialog.open || input.files[0] !== file) return;
+    pendingBackup = parseBackup(contents);
+    $("backup-summary").textContent = "备份包含 " + pendingBackup.groups.length + " 个小组和 " +
+      pendingBackup.projects.length + " 个项目。";
+    $("backup-summary").hidden = false;
+  } catch (error) {
+    if (!backupDialog.open || input.files[0] !== file) return;
+    showBackupError(error instanceof WorkspaceConflict ? error.message : "读取备份时出错，请重新选择文件。");
+  }
+  refreshBackupDialog();
+}
 
 function groupOf(project, groups = state.groups) {
   return groups.some((group) => group.id === project.groupId) ? project.groupId : unassigned;
@@ -596,6 +750,40 @@ $("confirm-delete").addEventListener("click", () => {
   render();
   notify("项目已删除。");
 });
+$("export-backup").addEventListener("click", exportBackup);
+$("open-backup-import").addEventListener("click", openBackupImport);
+["close-backup", "cancel-backup"].forEach((id) =>
+  $(id).addEventListener("click", () => backupDialog.close())
+);
+$("backup-file").addEventListener("change", readBackupFile);
+$("backup-mode").addEventListener("change", () => {
+  $("backup-confirm").checked = false;
+  refreshBackupDialog();
+});
+$("backup-confirm").addEventListener("change", refreshBackupDialog);
+$("backup-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const replacing = $("backup-mode").value === "replace";
+  if (!pendingBackup || (replacing && !$("backup-confirm").checked)) return;
+  let added = 0;
+  const error = writeState((current) => {
+    if (replacing) return pendingBackup;
+    const merged = mergeBackup(current, pendingBackup);
+    added = merged.projects.length - current.projects.length;
+    return merged;
+  });
+  if (error) {
+    showBackupError(error);
+    return;
+  }
+  const projectCount = pendingBackup.projects.length;
+  backupDialog.close();
+  pendingBackup = null;
+  render();
+  notify(replacing ? "备份已恢复，共 " + projectCount + " 个项目。"
+    : "合并完成，新增 " + added + " 个项目，跳过 " + (projectCount - added) + " 个已有项目。");
+});
+
 document.querySelectorAll(".nav-sub a").forEach((link) => {
   link.addEventListener("click", () => {
     document.querySelectorAll(".nav-sub a").forEach((item) => item.classList.toggle("sub-active", item === link));
