@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10213b">
+  <title>操作手册 · 中化能源审计管理平台</title>
+  <link rel="stylesheet" href="./styles.css?v=3">
+</head>
+<body>
+  <a class="skip" href="#main">跳转到操作手册</a>
+  <aside class="sidebar">
+    <div class="brand"><div><strong>中化能源审计管理平台</strong><small>AUDIT WORKSPACE</small></div></div>
+    <div class="nav-group manual-navigation">
+      <div class="nav-label">工作台</div>
+      <nav aria-label="工作台">
+        <a href="./" class="nav-primary manual-home">审计项目管理</a>
+        <a href="./manual.html" class="nav-manual active" aria-current="page">操作手册</a>
+      </nav>
+    </div>
+    <div class="sidebar-foot">审计工作台</div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="breadcrumb"><span>工作台</span><span aria-hidden="true">/</span><strong>操作手册</strong></div>
+      <a href="./" class="button secondary">返回项目管理</a>
+    </header>
+
+    <main id="main" class="manual">
+      <div class="page-head">
+        <div><h1>操作手册</h1><p>第一次使用平台时，可以从配置小组开始，再录入项目并跟踪审计进度。</p></div>
+      </div>
+
+      <nav class="manual-toc" aria-label="手册目录">
+        <a href="#guide-groups">配置小组</a>
+        <a href="#guide-project">新建或编辑项目</a>
+        <a href="#guide-progress">查看项目进度</a>
+        <a href="#guide-submit">标记完成上报</a>
+        <a href="#guide-faq">常见问题</a>
+      </nav>
+
+      <article id="guide-groups" class="panel manual-section" aria-labelledby="guide-groups-title">
+        <h2 id="guide-groups-title">配置审计小组</h2>
+        <ol>
+          <li>进入「审计项目管理」下的「配置」，点击「新增小组」。</li>
+          <li>填写小组名称，点击「保存小组」。</li>
+          <li>在小组列表中点击「编辑」可修改名称。点击「删除」并确认后，组内项目会转为「未分组」。</li>
+        </ol>
+        <a class="manual-link" href="./#settings">前往小组配置</a>
+      </article>
+
+      <article id="guide-project" class="panel manual-section" aria-labelledby="guide-project-title">
+        <h2 id="guide-project-title">新建或编辑审计项目</h2>
+        <ol>
+          <li>在项目管理页点击「新建审计项目」，填写项目名称并选择所属小组。暂未确定小组时可选择「未分组」。</li>
+          <li>填写下表中四个阶段的计划开始日期。后一阶段的日期可以与前一阶段相同，但不能更早。</li>
+          <li>点击「保存项目」。后续可在「项目清单」中点击对应行的「编辑」，更新项目名称、小组或日期。</li>
+        </ol>
+        <div class="table-scroll manual-stage-table">
+          <table aria-label="审计阶段与日期填写说明">
+            <thead><tr><th scope="col">阶段</th><th scope="col">填写日期</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">审计现场审查</th><td>计划开始现场审查的日期</td></tr>
+              <tr><th scope="row">审计底稿</th><td>计划开始整理审计底稿的日期</td></tr>
+              <tr><th scope="row">报告撰写</th><td>计划开始撰写审计报告的日期</td></tr>
+              <tr><th scope="row">形成报告并上报</th><td>计划进入形成报告并上报阶段的日期</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <a class="manual-link" href="./">前往项目管理</a>
+      </article>
+
+      <article id="guide-progress" class="panel manual-section" aria-labelledby="guide-progress-title">
+        <h2 id="guide-progress-title">查看项目进度</h2>
+        <ul>
+          <li>「项目进度总览」按小组展示时间轴。蓝色虚线表示今天，项目名称下方显示当前环节。</li>
+          <li>系统按今天的日期判断环节。首次节点之前显示「待开始」，到达后续节点时进入相应阶段。</li>
+          <li>页面顶部选择小组，可同时筛选统计、进度总览和项目清单。项目清单还可按名称搜索，或按项目状态筛选。</li>
+          <li>点击时间轴中的项目名称或色条，即可查看和编辑该项目的节点。</li>
+        </ul>
+        <a class="manual-link" href="./#timeline">前往项目进度总览</a>
+      </article>
+
+      <article id="guide-submit" class="panel manual-section" aria-labelledby="guide-submit-title">
+        <h2 id="guide-submit-title">标记完成上报</h2>
+        <ol>
+          <li>报告实际完成上报后，在「项目清单」中打开该项目。</li>
+          <li>到达计划上报日期后，勾选「已完成上报」，再点击「保存项目」。</li>
+          <li>进度总览和项目清单中的项目状态将更新为「已完成上报」。</li>
+        </ol>
+        <a class="manual-link" href="./#projects">前往项目清单</a>
+      </article>
+
+      <section id="guide-faq" class="panel manual-section" aria-labelledby="guide-faq-title">
+        <h2 id="guide-faq-title">常见问题</h2>
+        <details><summary>换浏览器或设备后，为什么看不到原来的项目？</summary><p>小组和项目保存在录入时使用的浏览器中。更换设备、浏览器或网站地址时，数据不会自动同步。清除该网站的浏览数据也会清除本地记录。</p></details>
+        <details><summary>项目清单里有示例，如何删除？</summary><p>点击示例项目所在行的「编辑」，再点击「删除项目」并确认。删除的项目无法通过平台恢复。</p></details>
+        <details><summary>为什么在总览或清单中找不到某个项目？</summary><p>先把页面顶部的小组恢复为「全部小组」。如果仍未在清单中看到项目，请清空搜索框，并把状态筛选恢复为「全部状态」。</p></details>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
