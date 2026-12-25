@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#10213b">
   <title>中化能源审计管理平台 · 审计项目管理</title>
-  <link rel="stylesheet" href="./styles.css?v=backup">
-  <script src="./app.js?v=backup" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=dec26">
+  <script src="./app.js?v=dec26" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳转到主内容</a>
@@ -46,7 +46,7 @@
       <section class="stats" aria-label="项目统计">
         <article class="stat"><div><h2>项目总数</h2><p id="total-count">0</p></div><span class="stat-icon blue" data-icon="folder"></span></article>
         <article class="stat"><div><h2>进行中</h2><p id="active-count">0</p></div><span class="stat-icon cyan" data-icon="activity"></span></article>
-        <article class="stat"><div><h2>待开始</h2><p id="pending-count">0</p></div><span class="stat-icon amber" data-icon="clock"></span></article>
+        <article class="stat"><div><h2>待开始 / 未排期</h2><p id="pending-count">0</p></div><span class="stat-icon amber" data-icon="clock"></span></article>
         <article class="stat"><div><h2>已完成上报</h2><p id="done-count">0</p></div><span class="stat-icon green" data-icon="circle-check"></span></article>
       </section>
 
@@ -65,7 +65,7 @@
           <div><h2 id="projects-title"><span data-icon="list"></span>项目清单</h2><p>查看和编辑项目名称、各阶段日期及上报状态</p></div>
           <div class="table-controls">
             <label class="search-control"><span data-icon="search"></span><input type="search" id="search" placeholder="搜索项目名称" aria-label="搜索项目名称"></label>
-            <label class="select-control"><select id="status-filter" aria-label="筛选项目状态"><option value="all">全部状态</option><option value="active">进行中</option><option value="pending">待开始</option><option value="done">已完成上报</option></select><span data-icon="chevron-down"></span></label>
+            <label class="select-control"><select id="status-filter" aria-label="筛选项目状态"><option value="all">全部状态</option><option value="active">进行中</option><option value="pending">待开始 / 未排期</option><option value="done">已完成上报</option></select><span data-icon="chevron-down"></span></label>
           </div>
         </div>
         <div class="table-scroll">
@@ -99,7 +99,7 @@
 
   <dialog id="project-dialog" aria-labelledby="dialog-title">
     <form id="project-form">
-      <div class="dialog-head"><div><h2 id="dialog-title"></h2><p>填写各阶段的计划开始日期</p></div><button type="button" class="icon-button" id="close-dialog" aria-label="关闭"><span data-icon="x"></span></button></div>
+      <div class="dialog-head"><div><h2 id="dialog-title"></h2><p>填写已确定的阶段日期，未排期的节点可留空</p></div><button type="button" class="icon-button" id="close-dialog" aria-label="关闭"><span data-icon="x"></span></button></div>
       <div class="dialog-content">
         <label class="field">项目名称<input id="project-name" name="projectName" maxlength="80" required placeholder="请输入审计项目名称"></label>
         <label class="field project-group-field">所属小组<select id="project-group"></select></label>

@@ -66,24 +66,43 @@ function localDay() {
   return dayNumber(localDate);
 }
 
-function seedProjects() {
-  const examples = [
-    ["年度财务收支审计", [-24, -14, -5, 9], false],
-    ["采购与招投标专项审计", [-13, -3, 10, 21], false],
-    ["固定资产管理审计", [-6, 6, 15, 25], false],
-    ["内部控制执行情况审计", [9, 17, 26, 35], false],
-    ["建设工程结算审计", [-35, -28, -21, -12], true]
-  ];
-  return examples.map(([name, offsets, submitted], index) => ({
-    id: "example-" + index, name, dates: offsets.map((offset) => dayString(today + offset)), submitted, example: true
-  }));
+function seedState() {
+  return {
+    groups: [{"id": "audit-team-1", "name": "审计一组"}, {"id": "audit-team-2", "name": "审计二组"}, {"id": "audit-team-3", "name": "审计三组"}],
+    projects: [
+      {"id": "audit-2026-12-1-01", "name": "中化兴海经责审计", "dates": ["", "", "", ""], "groupId": "audit-team-1", "submitted": false, "example": false},
+      {"id": "audit-2026-12-1-02", "name": "石油销售公司内控监督评价", "dates": ["", "", "", ""], "groupId": "audit-team-1", "submitted": false, "example": false},
+      {"id": "audit-2026-12-1-03", "name": "能源物流公司内控监督评价", "dates": ["", "", "", ""], "groupId": "audit-team-1", "submitted": false, "example": false},
+      {"id": "audit-2026-12-1-04", "name": "能源工会经费审计", "dates": ["", "", "2026-12-04", ""], "groupId": "audit-team-1", "submitted": false, "example": false, "periodEnds": ["", "", "2026-12-10", ""]},
+      {"id": "audit-2026-12-1-05", "name": "能源科技经责审计", "dates": ["", "", "2026-12-04", ""], "groupId": "audit-team-1", "submitted": false, "example": false, "periodEnds": ["", "", "2026-12-24", ""]},
+      {"id": "audit-2026-12-1-06", "name": "66云链后评价", "dates": ["", "", "2026-12-04", ""], "groupId": "audit-team-1", "submitted": false, "example": false, "periodEnds": ["", "", "2026-12-17", ""]},
+      {"id": "audit-2026-12-1-07", "name": "衍生品专项审计", "dates": ["2026-12-18", "2026-12-31", "", ""], "groupId": "audit-team-1", "submitted": false, "example": false, "periodEnds": ["2026-12-30", "2026-12-31", "", ""]},
+      {"id": "audit-2026-12-2-01", "name": "川渝石油经责审计", "dates": ["", "", "", ""], "groupId": "audit-team-2", "submitted": false, "example": false},
+      {"id": "audit-2026-12-2-02", "name": "自贡油库后评价", "dates": ["", "", "", ""], "groupId": "audit-team-2", "submitted": false, "example": false},
+      {"id": "audit-2026-12-2-03", "name": "石油公司经责审计", "dates": ["", "", "2026-12-04", ""], "groupId": "audit-team-2", "submitted": false, "example": false, "periodEnds": ["", "", "2026-12-31", ""]},
+      {"id": "audit-2026-12-2-04", "name": "伦敦石油经责审计", "dates": ["", "", "2026-12-04", ""], "groupId": "audit-team-2", "submitted": false, "example": false, "periodEnds": ["", "", "2026-12-31", ""]},
+      {"id": "audit-2026-12-2-05", "name": "招标采购专项检查", "dates": ["", "", "2026-12-04", ""], "groupId": "audit-team-2", "submitted": false, "example": false, "periodEnds": ["", "", "2026-12-17", ""]},
+      {"id": "audit-2026-12-2-06", "name": "Tradego后评价", "dates": ["", "", "2026-12-04", ""], "groupId": "audit-team-2", "submitted": false, "example": false, "periodEnds": ["", "", "2026-12-10", ""]},
+      {"id": "audit-2026-12-2-07", "name": "东北石油经责审计", "dates": ["", "2026-12-04", "2026-12-18", ""], "groupId": "audit-team-2", "submitted": false, "example": false, "periodEnds": ["", "2026-12-17", "2026-12-31", ""]},
+      {"id": "audit-2026-12-2-08", "name": "江西石油经责审计", "dates": ["2026-12-18", "2026-12-31", "", ""], "groupId": "audit-team-2", "submitted": false, "example": false, "periodEnds": ["2026-12-30", "2026-12-31", "", ""]},
+      {"id": "audit-2026-12-2-09", "name": "科技研发专项审计", "dates": ["2026-12-04", "2026-12-25", "", ""], "groupId": "audit-team-2", "submitted": false, "example": false, "periodEnds": ["2026-12-24", "2026-12-31", "", ""]},
+      {"id": "audit-2026-12-3-01", "name": "成品油销售经责审计", "dates": ["", "", "", ""], "groupId": "audit-team-3", "submitted": false, "example": false},
+      {"id": "audit-2026-12-3-02", "name": "参与集团M项目专项审计", "dates": ["", "", "", ""], "groupId": "audit-team-3", "submitted": false, "example": false},
+      {"id": "audit-2026-12-3-03", "name": "泉化储罐扩建后评价", "dates": ["", "", "", ""], "groupId": "audit-team-3", "submitted": false, "example": false},
+      {"id": "audit-2026-12-3-04", "name": "新建炭黑跟踪审计", "dates": ["", "", "", ""], "groupId": "audit-team-3", "submitted": false, "example": false},
+      {"id": "audit-2026-12-3-05", "name": "扬州储运经责审计", "dates": ["", "", "2026-12-04", ""], "groupId": "audit-team-3", "submitted": false, "example": false, "periodEnds": ["", "", "2026-12-17", ""]},
+      {"id": "audit-2026-12-3-06", "name": "勘探公司经责审计", "dates": ["", "2026-12-04", "2026-12-18", ""], "groupId": "audit-team-3", "submitted": false, "example": false, "periodEnds": ["", "2026-12-17", "2026-12-31", ""]},
+      {"id": "audit-2026-12-3-07", "name": "吉利石油经责审计", "dates": ["2026-12-18", "2026-12-31", "", ""], "groupId": "audit-team-3", "submitted": false, "example": false, "periodEnds": ["2026-12-30", "2026-12-31", "", ""]},
+      {"id": "audit-2026-12-3-08", "name": "乙烯办公楼跟踪审计", "dates": ["2026-12-04", "2026-12-25", "", ""], "groupId": "audit-team-3", "submitted": false, "example": false, "periodEnds": ["2026-12-24", "2026-12-31", "", ""]}
+    ]
+  };
 }
 
 function readState() {
   const saved = localStorage.getItem(storageKey);
   if (saved === null) {
     const legacy = localStorage.getItem(legacyStorageKey);
-    return { groups: [], projects: legacy === null ? seedProjects() : validatedProjects(JSON.parse(legacy)) };
+    return legacy === null ? seedState() : { groups: [], projects: validatedProjects(JSON.parse(legacy)) };
   }
   const parsed = JSON.parse(saved);
   if (!Array.isArray(parsed.groups)) throw new Error("Invalid group storage");
@@ -101,19 +120,36 @@ function validatedProjects(projects) {
   );
 }
 
+function invalidDateIndex(dates) {
+  let previous = "";
+  return dates.findIndex((date) => {
+    if (date === "") return false;
+    const day = dayNumber(date);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < "0001-01-01" || date < previous ||
+        !Number.isFinite(day) || dayString(day) !== date) return true;
+    previous = date;
+    return false;
+  });
+}
+
 function validDates(dates) {
-  return dates.every((date, index) =>
-    /^\d{4}-\d{2}-\d{2}$/.test(date) && date >= "0001-01-01" &&
-    Number.isFinite(dayNumber(date)) && dayString(dayNumber(date)) === date &&
-    (index === 0 || date >= dates[index - 1])
-  );
+  return invalidDateIndex(dates) === -1;
+}
+
+function validPeriodEnds(ends, dates) {
+  return Array.isArray(ends) && ends.length === stages.length && ends.every((end, index) => {
+    if (end === "") return true;
+    if (typeof end !== "string" || !dates[index] || end < dates[index] || !validDates([end])) return false;
+    const next = dates.slice(index + 1).find(Boolean);
+    return !next || end < next;
+  });
 }
 
 function loadState() {
   try {
     return readState();
   } catch {
-    return { groups: [], projects: seedProjects() };
+    return seedState();
   }
 }
 
@@ -195,9 +231,13 @@ function parseBackup(text) {
         typeof (item.submitted ?? false) !== "boolean" || typeof (item.example ?? false) !== "boolean") {
       throw new WorkspaceConflict("备份中存在无效或重复的项目，请检查项目名称和节点日期。");
     }
+    if (item.periodEnds !== undefined && !validPeriodEnds(item.periodEnds, item.dates)) {
+      throw new WorkspaceConflict("备份中存在无效的排期结束日期。");
+    }
     projectIds.add(item.id);
     return {
       id: item.id, name: item.name.trim(), dates: item.dates,
+      ...(item.periodEnds ? { periodEnds: item.periodEnds } : {}),
       groupId: groupIds.has(item.groupId) ? item.groupId : null,
       submitted: item.submitted ?? false, example: item.example ?? false
     };
@@ -308,7 +348,10 @@ function groupedProjects(projects) {
 
 function statusOf(project) {
   const todayString = dayString(today);
-  const index = project.dates.findLastIndex((date) => date <= todayString);
+  if (project.dates.every((date) => date === "")) {
+    return { index: -1, kind: "pending", label: "未排期", className: "pending" };
+  }
+  const index = project.dates.findLastIndex((date) => date !== "" && date <= todayString);
   if (index < 0) return { index, kind: "pending", label: "待开始", className: "pending" };
   if (index === 3 && project.submitted) return { index, kind: "done", label: "已完成上报", className: "stage-3" };
   return { index, kind: "active", label: stages[index], className: "stage-" + index };
@@ -346,10 +389,14 @@ function timelineRange(projects) {
     const half = Number(range) / 2;
     return { start: today - half, end: today + half };
   }
-  const dates = projects.flatMap((project) => project.dates.map(dayNumber));
-  const start = dates.reduce((minimum, day) => Math.min(minimum, day), today - 10);
-  const end = dates.reduce((maximum, day) => Math.max(maximum, day), today + 10);
-  const padding = Math.max(2, Math.ceil((end - start) * 0.045));
+  const dates = projects.flatMap((project) => {
+    const ends = validPeriodEnds(project.periodEnds, project.dates) ? project.periodEnds : [];
+    return [...project.dates, ...ends].filter(Boolean).map(dayNumber);
+  });
+  if (!dates.length) return { start: today - 10, end: today + 10 };
+  const start = dates.reduce((minimum, day) => Math.min(minimum, day), Infinity);
+  const end = dates.reduce((maximum, day) => Math.max(maximum, day), -Infinity);
+  const padding = Math.max(3, Math.ceil((end - start) * 0.045));
   return { start: start - padding, end: end + padding };
 }
 
@@ -370,6 +417,7 @@ function addGrid(container, positions, todayPosition, axis = false) {
       marker.title = dayString(day);
     }
   });
+  if (todayPosition < 0 || todayPosition > 100) return;
   const line = addPositioned(container, "span", "today-line", todayPosition);
   if (axis) {
     const edge = todayPosition < 3 ? " edge-left" : todayPosition > 97 ? " edge-right" : "";
@@ -380,10 +428,15 @@ function addGrid(container, positions, todayPosition, axis = false) {
 }
 
 function addStageBars(track, project, status, range, toPercent) {
-  const dates = project.dates.map(dayNumber);
+  const dates = project.dates.map((date) => date ? dayNumber(date) : null);
+  const ends = validPeriodEnds(project.periodEnds, project.dates) ? project.periodEnds : [];
   dates.forEach((day, index) => {
-    // A stage ends at the next recorded start. The final stage has no inferred end.
-    const end = dates[index + 1] ?? (status.kind === "active" && status.index === index ? Math.max(today, day) : day);
+    if (day === null) return;
+    // Keep isolated known dates as milestones when the next stage is unplanned.
+    const finalStageActive = index === dates.length - 1 && status.kind === "active";
+    const plannedEnd = ends[index];
+    const end = plannedEnd ? dayNumber(plannedEnd) + 1
+      : dates[index + 1] ?? (finalStageActive ? Math.max(today, day) : day);
     const milestone = end === day;
     if (end < range.start || day > range.end || (!milestone && (end === range.start || day === range.end))) return;
     const left = toPercent(Math.max(day, range.start));
@@ -396,7 +449,8 @@ function addStageBars(track, project, status, range, toPercent) {
     const bar = addPositioned(track, "button", classes.join(" "), left, width >= 9 ? stages[index] : undefined);
     bar.type = "button";
     bar.style.setProperty("--width", (width >= 1 ? width - .24 : width) + "%");
-    bar.title = project.name + " · " + stages[index] + " · " + project.dates[index];
+    bar.title = project.name + " · " + stages[index] + " · " + project.dates[index] +
+      (plannedEnd && plannedEnd !== project.dates[index] ? " 至 " + plannedEnd : "");
     bar.setAttribute("aria-label", bar.title + (current ? "（当前环节）" : ""));
     bar.addEventListener("click", () => openEditor(project));
   });
@@ -474,7 +528,7 @@ function renderTable() {
       edit.setAttribute("aria-label", "编辑 " + project.name);
       edit.addEventListener("click", () => openEditor(project));
       action.append(edit);
-      row.append(name, status, element("td", "", project.dates[0]), element("td", "", project.dates[3]), action);
+      row.append(name, status, element("td", "", project.dates[0] || "—"), element("td", "", project.dates[3] || "—"), action);
       list.append(row);
     });
   });
@@ -627,7 +681,6 @@ stages.forEach((stage, index) => {
   const label = element("label", "field", stage);
   const input = element("input");
   input.type = "date";
-  input.required = true;
   input.min = "0001-01-01";
   input.max = "9999-12-31";
   input.addEventListener("input", updateEditor);
@@ -701,12 +754,12 @@ form.addEventListener("submit", (event) => {
     formError("请输入项目名称。", $("project-name"));
     return;
   }
-  if (!validDates(dates)) {
-    const outOfOrder = dates.findIndex((date, index) => index > 0 && date < dates[index - 1]);
-    formError("请按阶段顺序填写日期，后一阶段的日期不能早于前一阶段。", dateInputs[outOfOrder]);
+  const outOfOrder = invalidDateIndex(dates);
+  if (outOfOrder !== -1) {
+    formError("请填写有效日期，已填写的后一阶段日期不能早于前一阶段。", dateInputs[outOfOrder]);
     return;
   }
-  const submitted = $("submitted").checked && dates[3] <= dayString(today);
+  const submitted = $("submitted").checked && dates[3] !== "" && dates[3] <= dayString(today);
   const selectedGroup = $("project-group").value;
   const project = { id: editingId ?? crypto.randomUUID(), name, dates, submitted, example: false, groupId: selectedGroup === unassigned ? null : selectedGroup };
   const error = writeState((current) => {
@@ -717,7 +770,13 @@ form.addEventListener("submit", (event) => {
       throw new WorkspaceConflict("此项目已被删除，请关闭后重试。");
     }
     const projects = editingId
-      ? current.projects.map((item) => item.id === editingId ? project : item)
+      ? current.projects.map((item) => {
+        if (item.id !== editingId) return item;
+        if (item.periodEnds && item.dates.every((date, index) => date === project.dates[index])) {
+          return { ...project, periodEnds: item.periodEnds };
+        }
+        return project;
+      })
       : [...current.projects, project];
     return { ...current, projects };
   });

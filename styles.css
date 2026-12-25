@@ -87,9 +87,9 @@ h1 { font-size: 30px; font-weight: 750; line-height: 1.35; letter-spacing: -.03e
 .legend { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 18px; padding: 1px 18px 13px; font-size: 11px; color: #53657e; }
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 .legend-dot { width: 8px; height: 8px; border-radius: 3px; background: var(--stage-color); }
-.stage-0 { --stage-color: #3977ee; --stage-ink: #285abb; --stage-bg: #e9f1ff; }
-.stage-1 { --stage-color: #7d62df; --stage-ink: #6342bf; --stage-bg: #f0ebff; }
-.stage-2 { --stage-color: #e99a35; --stage-ink: #985800; --stage-bg: #fff3df; }
+.stage-0 { --stage-color: #e64149; --stage-ink: #a3222e; --stage-bg: #ffebed; }
+.stage-1 { --stage-color: #e5bb2f; --stage-ink: #725100; --stage-bg: #fff6c7; }
+.stage-2 { --stage-color: #06a9dd; --stage-ink: #066b90; --stage-bg: #e1f6ff; }
 .stage-3 { --stage-color: #17a780; --stage-ink: #087657; --stage-bg: #e1f6ee; }
 .pending { --stage-ink: #52657e; --stage-bg: #edf1f7; }
 .timeline-scroll { margin: 0 18px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; }
